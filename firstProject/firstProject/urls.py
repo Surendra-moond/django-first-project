@@ -22,6 +22,8 @@ urlpatterns = [
     path('',views.home, name = 'home'),
     path('about/',views.about, name = 'about'),
     path('contact/', views.contact, name = 'contact'),
+    path('setting',views.settings, name = " settings"),
+    path('accounts',views.accounts, name = 'account'),
     path('chai/',include('chai.urls')),
 
 ]

@@ -10,3 +10,9 @@ def about(request):
 
 def contact(request):
     return HttpResponse("please contact to suruchoudhary9216@gmail.com")
+
+def settings(request):
+    return HttpResponse("you are in the account settings")
+
+def accounts(request):
+    return HttpResponse("here you can see your accoutn details")
