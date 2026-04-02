@@ -1,3 +1,4 @@
+{% load static tailwind_tags %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -10,9 +11,10 @@
         {% endblock%}
     </title>
      <link rel="stylesheet" href="{% static 'style.css' %}">
+        {% tailwind_css %}
 </head>
 <body>
-    <nav>this is your new nevbar </nav>
+   
       {%block content %}
         this is the content of layout folder
         {% endblock%}
