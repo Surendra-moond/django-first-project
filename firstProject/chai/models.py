@@ -21,13 +21,13 @@ class mymodel(models.Model):
 # one to many relation in models like a chai can have many reviews
 class chaiReview(models.Model):
         chai = models.ForeignKey(mymodel,on_delete = models.CASCADE,related_name ='Reviews' )
-        user = models.ForeignKey(mymodel,on_delete = models.CASCADE)
+        user = models.ForeignKey(User,on_delete = models.CASCADE)
         rating = models.IntegerField()
         comment = models.TextField()
         date_added = models.DateTimeField(default = timezone.now)
         
         def __str__(self):
-           return f'{self.user.username} review for {self.user.name}'
+           return f'{self.user.username} review for {self.chai.name}'
         
 # many to many relation in models like many stores can have many chais
 class Stores(models.Model):
@@ -43,7 +43,7 @@ class Certificate(models.Model):
      chai = models.OneToOneField(mymodel, on_delete = models.CASCADE, related_name = 'certificate')
      Certificate_no = models.CharField(max_length = 100)
      issued_date = models.DateTimeField(default = timezone.now)
-     Till_valid = models.DateTimeField
+     Till_valid = models.DateTimeField(null=True, blank=True)
 
      def __str__(self):
-        return f'this certificate is for {self.name.chai}'
+        return f'this certificate is for {self.chai.name}'

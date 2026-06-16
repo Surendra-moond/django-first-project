@@ -16,3 +16,6 @@ def settings(request):
 
 def accounts(request):
     return HttpResponse("here you can see your accoutn details")
+
+def help(request):
+    return HttpResponse("complain about our flows ")

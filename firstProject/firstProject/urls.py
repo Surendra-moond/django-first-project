@@ -27,5 +27,6 @@ urlpatterns = [
     path('setting',views.settings, name = " settings"),
     path('accounts',views.accounts, name = 'account'),
     path('chai/',include('chai.urls')),
+    path('help', views.help , name = 'help'),
 
 ] + static(settings.MEDIA_URL , document_root = settings.MEDIA_ROOT)

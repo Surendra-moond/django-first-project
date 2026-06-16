@@ -1,7 +1,8 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from .models import mymodel 
+from .models import mymodel, Stores
 from django.shortcuts import get_object_or_404
+from .forms import mymodelForm
 # Create your views here.
 def all_chai(request):
     chais = mymodel.objects.all()
@@ -13,3 +14,14 @@ def orders(request):
 def chai_details(request, chai_id):
     chai = get_object_or_404(mymodel, pk=chai_id)
     return render(request,'chai/chai_details.html',{'chai' : chai})
+
+def chai_stores(request):
+    stores = None
+    if request.method == 'POST':
+        form = mymodelForm(request.POST)
+        if form.is_valid() :
+            chai_variety = form.cleaned_data['chai_varity']
+            stores = Stores.objects.filter(chai_varities = chai_variety)
+    else :
+        form = mymodelForm()      
+    return  render(request, 'chai/chai_stores.html', {'stores' : stores, 'form' : form })
